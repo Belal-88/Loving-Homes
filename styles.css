@@ -1,0 +1,465 @@
+    /* 
+    Alright, let's dive into the CSS. 
+    I'm going to start with a universal reset. 
+    I'm selecting everything with the asterisk and setting box-sizing to border-box.
+    This makes sure padding doesn't affect our element widths, which is a lifesaver.
+    I'm also zeroing out the margins to have a clean slate.
+    */
+    * {
+        box-sizing: border-box;
+        margin: 0;
+    }
+
+    /* 
+    Next up, for the HTML element, I want to enable smooth scrolling.
+    So when users click the nav links, it glides down nicely instead of jumping.
+    I'm also adding some scroll-padding-top to account for our sticky header later.
+    */
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 80px;
+    }
+
+    /* 
+    Now for the body. I'm choosing a sans-serif font for readability 
+    and a very light gray background color to keep it easy on the eyes.
+    I'm also setting a standard line-height for good text flow.
+    */
+    body {
+        font-family: sans-serif;
+        background-color: #f9fafb;
+        color: #1f2937;
+        line-height: 1.5;
+    }
+
+    /* 
+    Here, I'm making sure all images and SVGs behave as block elements 
+    and never exceed their container's width. Responsive images 101, guys.
+    */
+    img, svg {
+        display: block;
+        max-width: 100%;
+    }
+
+    /* 
+    Let's talk about interactions. 
+    I want a smooth transition for images, buttons, and links.
+    0.3 seconds is usually the sweet spot for a snappy yet smooth feel.
+    */
+    img, button, a { transition: 0.3s ease; }
+
+    /* 
+    When we hover over a card, I want the image inside to zoom in just a tiny bit.
+    It adds a nice dynamic touch without being too distracting.
+    */
+    .card:hover img, .product-card:hover img { transform: scale(1.05); }
+
+    /* 
+    And for the buttons, when we hover, let's lift them up slightly 
+    and lower the opacity a bit to show they are clickable.
+    */
+    button:hover, .hero-btn:hover, .contact-btn:hover, .add-cart-btn:hover, .order-btn:hover, .signup-btn:hover { 
+        transform: translateY(-3px); 
+        opacity: 0.9;
+    }
+
+    /* 
+    Okay, moving on to the Navigation bar.
+    I'm giving it a dark blue background and sticking it to the top of the viewport
+    with position sticky. Z-index 100 ensures it stays on top of everything else.
+    */
+    nav {
+        background-color: #0f172a;
+        color: white;
+        height: 80px;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+    }
+
+    /* 
+    This container class keeps our nav content centered and constrained.
+    I'm using the min function here to be responsive but cap the width at 1280px on large screens.
+    */
+    .nav-container {
+        width: min(100% - 2rem, 1280px);
+        margin-inline: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 100%;
+    }
+
+    /* 
+    For the logo area, flexbox helps us align the icon and the text vertically.
+    I'm adding a small gap between them for breathing room.
+    */
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    /* 
+    By default, I'm hiding the desktop menu links because we're mobile-first here.
+    We'll reveal them later in a media query.
+    */
+    .menu-links {
+        display: none;
+    }
+
+    /* 
+    Styling the links themselves. White text, no underline.
+    I'm adding some margin to separate them and making the font a bit bolder.
+    */
+    .menu-links a {
+        color: white;
+        text-decoration: none;
+        margin-left: 20px;
+        font-weight: 500;
+    }
+
+    /* 
+    The contact button in the nav needs to pop.
+    So I'm giving it a teal background and rounded corners to make it look like a pill.
+    */
+    .contact-btn {
+        background-color: #14b8a6;
+        padding: 8px 20px;
+        border-radius: 20px;
+    }
+
+    /* 
+    Now for the mobile menu logic.
+    I'm grouping the controls and using the checkbox hack for the hamburger menu.
+    The checkbox itself is hidden, but its state controls the menu visibility.
+    */
+    .mobile-controls { display: flex; align-items: center; gap: 10px; }
+    #menu-toggle { display: none; }
+
+    /* 
+    Here is the mobile menu dropdown.
+    It's absolute positioned right below the header.
+    By default it's hidden, but we'll show it when the checkbox is checked.
+    */
+    .mobile-menu-list { 
+        display: none; 
+        background: #1e293b; 
+        padding: 20px; 
+        position: absolute; 
+        top: 80px; 
+        width: 100%; 
+        left: 0;
+    }
+
+    /* 
+    This is the magic part. If the #menu-toggle is checked, 
+    we find the sibling .mobile-menu-list and display it.
+    */
+    #menu-toggle:checked ~ .mobile-menu-list { display: block; }
+
+    /* 
+    Alright, screen size check!
+    If we are on a tablet or larger (min-width 768px), 
+    we show the desktop links and hide the hamburger icon.
+    */
+    @media (min-width: 768px) {
+        .menu-links { display: block; }
+        .mobile-hamburger { display: none; }
+    }
+
+    /* 
+    Let's style the Hero section.
+    I'm using CSS Grid to center everything perfectly with 'place-items: center'.
+    It's a huge time saver compared to flexbox margins.
+    */
+    .hero {
+        display: grid;
+        place-items: center;
+        min-height: 600px;
+        position: relative;
+        background-color: black;
+        overflow: hidden;
+        text-align: center;
+        color: white;
+    }
+
+    /* 
+    The hero image needs to cover the entire background.
+    Absolute positioning with object-fit: cover ensures it fills the space 
+    without stretching, and opacity makes sure the text remains readable.
+    */
+    .hero-image {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.6;
+        z-index: 1;
+    }
+
+    /* 
+    This text container sits on top of the image (z-index 2).
+    I'm constraining its width so the text doesn't stretch too wide on huge monitors.
+    */
+    .hero-text {
+        position: relative;
+        z-index: 2;
+        width: min(100% - 2rem, 800px);
+    }
+
+    /* 
+    For the main headline, I'm using the clamp() function.
+    This scales the font size fluidly between 2rem and 4rem depending on the viewport width.
+    */
+    .hero h1 { font-size: clamp(2rem, 5vw, 4rem); margin-bottom: 20px; }
+
+    /* 
+    And here is our Call to Action button.
+    Teal background, pill shape with border-radius 50px, and bold text.
+    */
+    .hero-btn {
+        display: inline-block;
+        background-color: #14b8a6;
+        color: white;
+        padding: 15px 30px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: bold;
+        margin-top: 20px;
+    }
+
+    /* 
+    Creating a standard section class to add consistent padding to all our page sections.
+    */
+    .section { padding: 60px 0; }
+
+    /* 
+    Here's our main container utility again to keep content centered.
+    */
+    .container {
+        width: min(100% - 2rem, 1200px);
+        margin-inline: auto;
+    }
+
+    /* 
+    Now, check out this grid layout.
+    I'm using repeat(auto-fit, minmax(300px, 1fr)).
+    This automatically creates as many columns as will fit, with a minimum width of 300px.
+    No media queries required!
+    */
+    .grid-layout {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+    }
+
+    /* 
+    Styling our cards.
+    White background, rounded corners, and a subtle shadow for depth.
+    Flex direction column helps us push the footer buttons to the bottom later.
+    */
+    .card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* 
+    For the card images, I'm forcing a 16:9 aspect ratio.
+    This keeps all images uniform regardless of their original dimensions.
+    */
+    .card img {
+        width: 100%;
+        aspect-ratio: 16 / 9; 
+        object-fit: cover;
+    }
+
+    /* 
+    Card body padding and flex-grow ensures the content fills the space 
+    if the cards have different heights.
+    */
+    .card-body { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; }
+
+    /* 
+    Facility buttons. Light teal background with dark teal text.
+    Margin-top auto pushes it to the bottom of the card.
+    */
+    .card button {
+        width: 100%;
+        padding: 10px;
+        background-color: #ccfbf1;
+        color: #0f766e;
+        border: none;
+        cursor: pointer;
+        margin-top: auto;
+    }
+
+    /* 
+    The 'Order Now' button needs to be more prominent, so solid teal here.
+    */
+    .order-btn {
+        display: block;
+        width: 100%;
+        text-align: center;
+        padding: 12px;
+        background-color: #14b8a6;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        margin-top: auto;
+        font-weight: bold;
+    }
+
+    /* 
+    For the products grid, we want smaller cards, so I'm setting the min-width to 200px.
+    */
+    .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+    }
+
+    /* 
+    Product cards get a simpler border style instead of a heavy shadow.
+    */
+    .product-card {
+        background: white;
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid #eee;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* 
+    Product images should be square, so aspect-ratio 1 / 1.
+    */
+    .product-card img {
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        border-radius: 5px;
+        margin-bottom: 10px;
+    }
+
+    /* 
+    Add to Cart button needs to be functional and visible.
+    */
+    .add-cart-btn {
+        width: 100%;
+        padding: 8px;
+        background-color: #14b8a6;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        margin-top: auto;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    /* 
+    Moving to the form forms.
+    Flex-wrap allows the inputs to stack on mobile but sit side-by-side if needed.
+    */
+    .form-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 15px;
+    }
+
+    /* 
+    Labels need to be legible against the dark background.
+    */
+    .form-label {
+        width: 100px;
+        font-weight: bold;
+        color: white;
+    }
+
+    /* 
+    Styling the inputs. 
+    I'm giving them a nice pill shape with border-radius 50px.
+    */
+    .form-input {
+        flex: 1;
+        min-width: 200px;
+        padding: 12px 20px;
+        border-radius: 50px;
+        border: none;
+        outline: none;
+        background: white;
+    }
+
+    /* 
+    The submit button gets a centered layout and ample padding.
+    */
+    .signup-btn {
+        background-color: #14b8a6; 
+        color: white; 
+        border: none; 
+        padding: 12px 40px; 
+        border-radius: 50px; 
+        font-weight: bold; 
+        cursor: pointer; 
+        display: block;
+        margin: 20px auto 0;
+        font-size: 16px;
+    }
+
+    /* 
+    Finally, the footer layout.
+    Using grid again to handle the columns responsively.
+    */
+    .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 40px;
+        align-items: start;
+    }
+
+    /* 
+    Social icons container. Flex gap keeps them neatly spaced.
+    */
+    .social-icons {
+        display: flex;
+        gap: 15px;
+        margin-top: 15px;
+    }
+
+    /* 
+    Sizing the social icons and adding a slight background in case the image fails to load.
+    */
+    .social-icons img {
+        width: 30px;
+        height: 30px;
+        background-color: #ffffff20;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    /* 
+    Utility classes for specific color overrides.
+    */
+    .text-teal { color: #14b8a6; }
+    .bg-white { background-color: white; }
+
+    /* 
+    RTL (Right-To-Left) support for Arabic.
+    We simply switch the direction property on the body.
+    */
+    body.rtl { direction: rtl; }
+
+    /* 
+    And we need to fix the margin directions when in RTL mode.
+    */
+    body.rtl .menu-links a { margin-left: 0; margin-right: 20px; }

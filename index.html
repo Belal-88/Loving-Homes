@@ -1,0 +1,338 @@
+    <!DOCTYPE html>
+    <html lang="en" dir="ltr">
+    <head>
+        <!-- 
+        Alright guys, welcome back! 
+        We are going completely framework-free today. No React, No JavaScript.
+        Just pure, semantic HTML and beautiful CSS. 
+        I'm setting up the charset and viewport here so it looks perfect on mobile instantly.
+        -->
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Loving Homes</title>
+        <meta name="keywords" content="dog boarding, dog hotel, pet boarding, dog daycare, dog grooming, luxury dog care, pet care services, dog facilities, dog spa, dog chauffeur, dog vet, dog products, dog packages">
+        <!-- 
+        Here is the connection to our styles.
+        I've linked the 'styles.css' file so we keep our structure separate from our presentation.
+        This makes the code super clean and easy to read.
+        -->
+        <link rel="icon" type="image/png" href="Image/20Favicons.jpg">
+
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body>
+
+        <!-- 
+        Okay, starting with the Navigation bar.
+        It's a sticky header that stays at the top as you scroll.
+        -->
+        <nav>
+            <div class="nav-container">
+                <!-- 
+                This is our Logo section.
+                Simple SVG icon inside a circle div.
+                -->
+                <div class="logo">
+                    <div style="width: 40px; height: 40px; background: white; border-radius: 50%; padding: 5px; color: black;">
+                        <svg viewBox="0 0 512 512" style="width: 100%; height: 100%; fill: currentColor;"><path d="M226.5 92.9c14.3 42.9-.3 86.2-32.6 96.8s-70.1-15.6-84.4-58.5s.3-86.2 32.6-96.8s70.1 15.6 84.4 58.5zM100.4 198.6c18.9 32.4 14.3 70.1-10.2 84.1s-59.7-.9-78.7-33.3-14.3-70.1 10.2-84.1s59.7 .9 78.7 33.3zM69.2 401.2C121.6 259.9 214.7 224 256 224s134.4 35.9 186.8 177.2c3.6 9.7 5.2 20.1 5.2 30.5v1.6c0 25.8-20.9 46.7-46.7 46.7c-11.5 0-22.9-1.4-34-4.2l-88-22c-15.3-3.8-31.3-3.8-46.6 0l-88 22c-11.1 2.8-22.5 4.2-34 4.2C84.9 480 64 459.1 64 433.3v-1.6c0-10.4 1.6-20.8 5.2-30.5zM421.8 282.7c-24.5-14-29.1-51.7-10.2-84.1s54.2-47.3 78.7-33.3s29.1 51.7 10.2 84.1s-54.2 47.3-78.7 33.3zM310.2 189.7c-32.3-10.6-46.9-53.9-32.6-96.8s52.1-69.1 84.4-58.5s46.9 53.9 32.6 96.8s-52.1 69.1-84.4 58.5z"/></svg>
+                    </div>
+                    <h3>Loving Homes</h3>
+                </div>
+
+                <!-- 
+                Our desktop menu links.
+                I've removed the JavaScript translation attributes since we are strictly HTML/CSS now.
+                -->
+                <div class="menu-links">
+                    <a href="#">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#facilities">Facilities</a>
+                    <a href="#products">Products</a>
+                    <a href="#packages">Packages</a>
+                    <a href="#contact" class="contact-btn">Contact</a>
+                </div>
+
+                <!-- 
+                Mobile controls area.
+                I removed the language toggle button since that needed JS.
+                We are keeping the Pure CSS Hamburger Menu though! 
+                It uses the checkbox hack - super cool no-JS trick.
+                -->
+                <div class="mobile-controls">
+                    <label for="menu-toggle" class="mobile-hamburger" style="color: white; cursor: pointer;">
+                        <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+                    </label>
+                    <input type="checkbox" id="menu-toggle">
+                    
+                    <div class="mobile-menu-list">
+                        <a href="#" style="display:block; padding: 10px; color:white; text-decoration:none;">Home</a>
+                        <a href="#about" style="display:block; padding: 10px; color:white; text-decoration:none;">About</a>
+                        <a href="#facilities" style="display:block; padding: 10px; color:white; text-decoration:none;">Facilities</a>
+                        <a href="#products" style="display:block; padding: 10px; color:white; text-decoration:none;">Products</a>
+                        <a href="#packages" style="display:block; padding: 10px; color:white; text-decoration:none;">Packages</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- 
+        The Hero Section.
+        Big background image, bold text.
+        I'm using the 'text-teal' utility class we made in CSS for that pop of color.
+        -->
+        <div class="hero">
+            <img src="Image/1HP.jpg" class="hero-image" alt="Dog Background">
+            
+            <div class="hero-text">
+                <h1>Loving Homes: Where Every Dog Finds Their <span class="text-teal">Happy Place</span></h1>
+                <p>Premium Boarding & Unforgettable stays.</p>
+                <a href="#contact" class="hero-btn">Book Now</a>
+            </div>
+        </div>
+
+        <!-- 
+        About Section.
+        Standard container with text.
+        -->
+        <div id="about" class="section bg-white">
+            <div class="container">
+                <h2 style="text-align: center; margin-bottom: 20px;">About Us</h2>
+                <div style="max-width: 800px; margin-inline: auto;">
+                    <p>Welcome to <span style='color: #0d9488; font-weight: bold;'>Loving Homes</span>, where every dog feels at home! 
+                    We're more than just a dog hotel — we're a place filled with 
+                    love, comfort, and care. Whether your furry friend is here for a 
+                    night, a weekend, or a long stay, we make sure they enjoy 
+                    every moment.</p>
+                    <br>
+                    <p>
+                    Our team truly loves dogs and treats each guest like part of 
+                    the family. From comfy sleeping areas and fun playtimes to 
+                    healthy meals and daily cuddles, we give your pet the care 
+                    and attention they deserve.
+                    </p>
+                    <br>
+                    <!-- Highlight box for the quote -->
+                    <div style="background: #f3f4f6; border-left: 4px solid #14b8a6; padding: 15px;">
+                        At Loving Homes, tails never stop wagging.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 
+        Facilities Section.
+        Here is our CSS Grid in action. 
+        Notice how clean the HTML is without needing row/col divs everywhere.
+        -->
+        <div id="facilities" class="section">
+            <div class="container">
+                <h2 style="margin-bottom: 30px;">Our Facilities</h2>
+                
+                <div class="grid-layout">
+                    <!-- Card 1 -->
+                    <div class="card">
+                        <img src="Image/2Grooming.jpg" alt="Spa">
+                        <div class="card-body">
+                            <h3>Grooming Spa</h3>
+                            <p>Expert styling for your pet.</p>
+                            <button>Learn More</button>
+                        </div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="card">
+                        <img src="Image/3LuxuarRoom.jpg" alt="Room">
+                        <div class="card-body">
+                            <h3>Luxury Rooms</h3>
+                            <p>Room heating/cooling system and TV.</p>
+                            <button>Learn More</button>
+                        </div>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="card">
+                        <img src="image/4Chauffeuer.jpg" alt="Transport">
+                        <div class="card-body">
+                            <h3>Chauffeur</h3>
+                            <p>Collect And Return Service.</p>
+                            <button>Learn More</button>
+                        </div>
+                    </div>
+                    <!-- Card 4 -->
+                    <div class="card">
+                        <img src="Image/5Outdoor.jpg" alt="Outside">
+                        <div class="card-body">
+                            <h3>Outdoor Play</h3>
+                            <p>Safe paddocks.</p>
+                            <button>Learn More</button>
+                        </div>
+                    </div>
+                    <!-- Card 5 -->
+                    <div class="card">
+                        <img src="Image/6Vet.jpg" alt="Vet">
+                        <div class="card-body">
+                            <h3>24h Vet</h3>
+                            <p>Professional services.</p>
+                            <button>Learn More</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 
+        Products Section.
+        Using the product-grid for smaller, tighter cards.
+        -->
+        <div id="products" class="section bg-white">
+            <div class="container">
+                <h2>Products</h2>
+                <p style="margin-bottom: 20px;">Curated essentials for your dog.</p>
+                
+                <div class="products-grid">
+                    <div class="product-card">
+                        <img src="Image/7DogBed.jpg" alt="Bed">
+                        <h4>Dog Bed</h4>
+                        <p>450EGP</p>
+                        <button class="add-cart-btn">Add to Cart</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="Image/8DogCollar.jpg" alt="Collar">
+                        <h4>Collar</h4>
+                        <p>150EGP</p>
+                        <button class="add-cart-btn">Add to Cart</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="Image/9DogToys.jpg" alt="Toy">
+                        <h4>Toy</h4>
+                        <p>50EGP / 1</p>
+                        <button class="add-cart-btn">Add to Cart</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="Image/10DogDryFood.jpg" alt="Food">
+                        <h4>Dry Food</h4>
+                        <p>150EGP</p>
+                        <button class="add-cart-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 
+        Packages Section.
+        Highlighting the 'Premium' package with an inline style border.
+        -->
+        <div id="packages" class="section">
+            <div class="container">
+                <h2 style="text-align: center;">Packages</h2>
+                <br>
+                <div class="grid-layout">
+                    <div class="card" style="border: 2px solid #14b8a6;">
+                        <div style="background: #14b8a6; color: white; text-align: center; padding: 5px;">POPULAR</div>
+                        <img src="Image/11PremiumPack.jpg" alt="Premium">
+                        <div class="card-body">
+                            <h3>Premium</h3>
+                            <ul>
+                                <li>4 Walks</li>
+                                <li>Private Grass area</li>
+                                <li>Daily updates/photos</li>
+                                <li>treats (as agreed with owndr)</li>
+                            </ul>
+                            <h3>140 EGP</h3>
+                            <a href="#contact" class="order-btn">Order Now</a>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="Image/12ClassicPack.jpg" alt="Classic">
+                        <div class="card-body">
+                            <h3>Classic</h3>
+                            <ul>
+                                <li>three walks/activites per day</li>
+                                <li>Indoor Play bran</li>
+                                <li>zen zone</li>
+                                <li>grooming session</li>
+                            </ul>
+                            <h3>100 EGP</h3>
+                            <a href="#contact" class="order-btn">Order Now</a>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="Image/13DayCarePack.jpg" alt="Day">
+                        <div class="card-body">
+                            <h3>Day Care</h3>
+                            <ul>
+                                <li>2 Walks per day</li>
+                                <li>external play area</li>
+                                <li>agility track</li>
+                                <li>sand digging the</li>
+                            </ul>
+                            <h3>70 EGP</h3>
+                            <a href="#contact" class="order-btn">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 
+        Signup Form.
+        Dark background section with a centered form.
+        -->
+        <div id="signup" class="section" style="position: relative; background-color: #0f172a; color: white; text-align: center;">
+            <div class="container" style="position: relative; z-index: 1; max-width: 600px;">
+                <h2 style="margin-bottom: 30px; font-size: 2rem;">Start your journey with Loving Homes</h2>
+                
+                <form style="display: flex; flex-direction: column; gap: 10px;">
+                    <div class="form-row">
+                        <label class="form-label">Name</label>
+                        <input type="text" class="form-input">
+                    </div>
+                    <div class="form-row">
+                        <label class="form-label">Phone</label>
+                        <input type="tel" class="form-input">
+                    </div>
+                    <div class="form-row">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input">
+                    </div>
+                    <div class="form-row">
+                        <label class="form-label">Comment</label>
+                        <input type="text" class="form-input" style="height: 50px;">
+                    </div>
+
+                    <button type="submit" class="signup-btn">Send Email</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- 
+        Footer.
+        Simple flex/grid layout for contact info and social icons.
+        -->
+        <footer id="contact" style="background: #0f172a; color: white; padding: 50px 0;">
+            <div class="container footer-grid">
+                <div>
+                    <h3>Get in Touch</h3>
+                    
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                        <img src="Image/17Email.jpg" style="width: 35px; height: 35px; background: #334155; border-radius: 5px;" alt="Email Icon">
+                        <p style="margin: 0;">LovingHomes@gmail.com</p>
+                    </div>
+
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <img src="Image/19Phone.jpg" style="width: 35px; height: 35px; background: #334155; border-radius: 5px;" alt="Phone Icon">
+                        <p style="margin: 0;">Call: 019876</p>
+                    </div>
+                    
+                </div>
+                <div style="text-align: right; align-self: flex-end;">
+                    <h4 style="margin-bottom: 10px; color: #94a3b8;">Follow Us</h4>
+                    <div class="social-icons" style="justify-content: flex-end; margin-bottom: 20px;">
+                        <img src="Image/14IG.jpg" alt="Instagram">
+                        <img src="Image/15LinkedIN.jpg" alt="LinkedIn">
+                        <img src="Image/16FB.jpg" alt="Facebook">
+                    </div>
+                    <p>&copy; 2024 Loving Homes</p>
+                </div>
+            </div>
+        </footer>
+    </body>
+    </html>  
